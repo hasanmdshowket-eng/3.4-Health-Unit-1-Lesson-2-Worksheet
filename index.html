@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Lesson 2: Ages and Development - Worksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        academic: {
+                            blue: '#1e3a8a', // Deep academic blue
+                            lightblue: '#eff6ff',
+                            accent: '#3b82f6',
+                            text: '#0f172a',
+                            border: '#cbd5e1'
+                        }
+                    },
+                    fontFamily: {
+                        'serif': ['"Times New Roman"', 'Times', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #e2e8f0; /* Soft gray-blue background */
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+        
+        .thai-text {
+            color: #475569;
+            font-size: 0.95em;
+        }
+
+        /* The "Paper" look */
+        .worksheet-paper {
+            background-color: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border-top: 12px solid #1e3a8a;
+        }
+
+        /* Custom Radio Buttons */
+        .custom-radio {
+            appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #94a3b8;
+            border-radius: 50%;
+            outline: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            margin-top: 0.1rem;
+        }
+        .custom-radio:checked {
+            border-color: #1e3a8a;
+        }
+        .custom-radio:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0.65rem;
+            height: 0.65rem;
+            background-color: #1e3a8a;
+            border-radius: 50%;
+        }
+
+        .option-label {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .option-label:hover {
+            background-color: #eff6ff;
+        }
+
+        /* Smooth section transitions */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sticky Timer Bar */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.9);
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        /* Input styling */
+        .student-input {
+            border: none;
+            border-bottom: 2px dashed #94a3b8;
+            background: transparent;
+            outline: none;
+            padding: 4px 8px;
+            font-size: 1.1rem;
+            font-family: 'Times New Roman', Times, serif;
+            color: #1e3a8a;
+            transition: border-color 0.3s;
+        }
+        .student-input:focus {
+            border-bottom: 2px solid #1e3a8a;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen py-8 px-4 sm:px-8">
+
+    <div id="landing-screen" class="max-w-3xl mx-auto worksheet-paper rounded-xl p-10 fade-in text-center mt-10 border border-gray-200">
+        <div class="mb-8">
+            <i class="fa-solid fa-file-signature text-6xl text-academic-blue mb-4"></i>
+            <h1 class="text-4xl font-bold text-academic-blue mb-2 uppercase tracking-wide">Summative Worksheet</h1>
+            <h2 class="text-xl text-gray-600 italic">Unit 1 Lesson 2: Ages and Development</h2>
+        </div>
+        
+        <div class="bg-academic-lightblue border border-blue-200 rounded-lg p-6 mb-8 text-left">
+            <h3 class="text-xl font-bold text-academic-blue mb-3 border-b border-blue-200 pb-2">Assessment Instructions:</h3>
+            <ul class="space-y-3 text-lg">
+                <li><i class="fa-solid fa-clipboard-list text-academic-accent w-6"></i> <strong>Format:</strong> 40 Multiple Choice Questions (K-S-A)</li>
+                <li><i class="fa-solid fa-stopwatch text-academic-accent w-6"></i> <strong>Time Limit:</strong> 25 Minutes (Auto-submits at zero)</li>
+                <li><i class="fa-solid fa-chart-pie text-academic-accent w-6"></i> <strong>Evaluation:</strong> Item-wise analysis & downloadable report</li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-6 mb-10">
+            <div class="flex flex-col text-left">
+                <label class="font-bold text-gray-700 text-sm uppercase mb-1">Student Name</label>
+                <input type="text" id="input-name" placeholder="Enter your full name" class="student-input w-full sm:w-64">
+            </div>
+            <div class="flex flex-col text-left">
+                <label class="font-bold text-gray-700 text-sm uppercase mb-1">Class / Room</label>
+                <input type="text" id="input-class" placeholder="e.g. M.3/1" class="student-input w-full sm:w-32">
+            </div>
+        </div>
+
+        <button onclick="startWorksheet()" class="bg-academic-blue hover:bg-blue-800 text-white font-bold text-xl py-4 px-12 rounded-full shadow-lg transition-transform transform hover:-translate-y-1">
+            Begin Assessment <i class="fa-solid fa-arrow-right ml-2"></i>
+        </button>
+        <p id="error-msg" class="text-red-500 mt-4 hidden font-bold">Please enter your Name and Class before starting.</p>
+    </div>
+
+    <div id="worksheet-screen" class="max-w-4xl mx-auto worksheet-paper rounded-xl hidden mb-20 relative">
+        
+        <!-- Sticky Header / Timer -->
+        <div class="sticky-header px-8 py-4 flex justify-between items-center rounded-t-xl shadow-sm">
+            <div class="flex items-center space-x-4">
+                <div class="text-sm">
+                    <p class="font-bold text-academic-blue uppercase tracking-wider" id="display-name">Name</p>
+                    <p class="text-gray-500" id="display-class">Class</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Progress</p>
+                    <p class="text-lg font-bold text-academic-blue"><span id="answered-count">0</span> / 40</p>
+                </div>
+                <div id="timer-box" class="bg-blue-50 border-2 border-academic-blue text-academic-blue px-6 py-2 rounded-full font-bold text-xl flex items-center shadow-inner transition-colors duration-300">
+                    <i class="fa-solid fa-clock mr-3"></i>
+                    <span id="time-remaining">25:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 sm:p-12">
+            <div class="text-center mb-10 border-b-2 border-gray-200 pb-8">
+                <h2 class="text-3xl font-bold text-academic-blue mb-2 uppercase">Official Worksheet</h2>
+                <h3 class="text-xl text-gray-600">Part A, B, and C: Comprehensive Assessment</h3>
+            </div>
+
+            <!-- Questions Container -->
+            <form id="questions-form" class="space-y-12">
+                <!-- Part 1: Knowledge -->
+                <div class="section-block">
+                    <div class="bg-gray-100 border-l-4 border-academic-blue p-4 mb-8">
+                        <h3 class="text-2xl font-bold text-academic-blue">Part 1: Knowledge & Recall (Questions 1-10)</h3>
+                        <p class="text-gray-600 italic">Select the best answer for each basic concept.</p>
+                    </div>
+                    <div id="knowledge-questions" class="space-y-8"></div>
+                </div>
+
+                <!-- Part 2: Skills -->
+                <div class="section-block mt-16 pt-8 border-t border-gray-200">
+                    <div class="bg-gray-100 border-l-4 border-green-600 p-4 mb-8">
+                        <h3 class="text-2xl font-bold text-green-700">Part 2: Application & Analytical Skills (Questions 11-25)</h3>
+                        <p class="text-gray-600 italic">Analyze the scenarios and apply your knowledge.</p>
+                    </div>
+                    <div id="skills-questions" class="space-y-8"></div>
+                </div>
+
+                <!-- Part 3: Attitude -->
+                <div class="section-block mt-16 pt-8 border-t border-gray-200">
+                    <div class="bg-gray-100 border-l-4 border-purple-600 p-4 mb-8">
+                        <h3 class="text-2xl font-bold text-purple-700">Part 3: Attitude & Evaluation (Questions 26-40)</h3>
+                        <p class="text-gray-600 italic">Evaluate situations based on healthy social and personal attitudes.</p>
+                    </div>
+                    <div id="attitude-questions" class="space-y-8"></div>
+                </div>
+
+                <!-- Submit Area -->
+                <div class="text-center mt-16 pt-8 border-t-2 border-academic-blue">
+                    <p class="text-gray-500 italic mb-4">Please review your answers before submitting.</p>
+                    <button type="button" onclick="confirmSubmission()" class="bg-academic-blue hover:bg-blue-800 text-white text-2xl font-bold py-4 px-16 rounded shadow-xl transition-transform transform hover:-translate-y-1 border-4 border-white outline outline-2 outline-academic-blue">
+                        Submit Worksheet <i class="fa-solid fa-paper-plane ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="results-screen" class="max-w-4xl mx-auto worksheet-paper rounded-xl p-10 hidden fade-in text-center border-t-8 border-green-600">
+        <i class="fa-solid fa-ranking-star text-7xl text-yellow-500 mb-6 drop-shadow-md"></i>
+        <h2 class="text-4xl font-bold text-academic-blue mb-2 uppercase">Assessment Complete</h2>
+        <p class="text-xl text-gray-600 mb-8" id="result-student-info">Name - Class</p>
+
+        <div class="bg-gray-50 rounded-2xl border border-gray-200 p-8 mb-10 shadow-inner">
+            <p class="text-gray-500 font-bold uppercase tracking-widest mb-4">Final Score</p>
+            <div class="text-7xl font-bold text-academic-blue mb-2">
+                <span id="final-score">0</span> <span class="text-4xl text-gray-400">/ 40</span>
+            </div>
+            <p class="text-2xl font-bold" id="score-percentage-text">0%</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white border-2 border-blue-100 rounded-xl p-6 shadow-sm">
+                <i class="fa-solid fa-book text-3xl text-blue-500 mb-3"></i>
+                <h4 class="font-bold text-gray-500 uppercase">Knowledge</h4>
+                <p class="text-3xl font-bold text-academic-blue mt-2" id="k-score">0/10</p>
+            </div>
+            <div class="bg-white border-2 border-green-100 rounded-xl p-6 shadow-sm">
+                <i class="fa-solid fa-gears text-3xl text-green-500 mb-3"></i>
+                <h4 class="font-bold text-gray-500 uppercase">Skills</h4>
+                <p class="text-3xl font-bold text-green-600 mt-2" id="s-score">0/15</p>
+            </div>
+            <div class="bg-white border-2 border-purple-100 rounded-xl p-6 shadow-sm">
+                <i class="fa-solid fa-heart text-3xl text-purple-500 mb-3"></i>
+                <h4 class="font-bold text-gray-500 uppercase">Attitude</h4>
+                <p class="text-3xl font-bold text-purple-600 mt-2" id="a-score">0/15</p>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-academic-blue p-6 text-left mb-10">
+            <h4 class="text-xl font-bold text-academic-blue mb-2">Item-Wise Analysis Report Ready</h4>
+            <p class="text-gray-700">A detailed analysis of your strengths and weaknesses based on your incorrect answers has been generated. Download your official grading report below.</p>
+        </div>
+
+        <button onclick="downloadReport()" class="bg-green-700 hover:bg-green-800 text-white text-xl font-bold py-4 px-10 rounded shadow-lg transition-transform transform hover:-translate-y-1 w-full sm:w-auto flex items-center justify-center mx-auto">
+            <i class="fa-solid fa-file-word text-3xl mr-3"></i> Download Item-Wise Report (.doc)
+        </button>
+    </div>
+
+    <!-- Custom Modal for Confirmation -->
+    <div id="custom-modal" class="fixed inset-0 bg-gray-900 bg-opacity-60 z-[100] hidden items-center justify-center backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full mx-4 text-center">
+            <i class="fa-solid fa-circle-exclamation text-5xl text-yellow-500 mb-4"></i>
+            <h3 class="text-2xl font-bold text-academic-blue mb-2">Submit Worksheet?</h3>
+            <p class="text-gray-600 mb-8 text-lg" id="modal-desc">Are you sure you want to submit your answers? You cannot change them after submission.</p>
+            <div class="flex justify-center space-x-4">
+                <button onclick="closeModal()" class="px-6 py-2 text-gray-600 border border-gray-300 rounded hover:bg-gray-50 font-bold">Cancel</button>
+                <button onclick="executeSubmission()" class="px-6 py-2 bg-academic-blue text-white rounded hover:bg-blue-800 font-bold shadow-md">Yes, Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure corresponding to the provided 40 MCQs
+        const quizData = [
+            // KNOWLEDGE (1-10)
+            { ksa: "Knowledge", q: "At what age range does infancy occur? / วัยทารกอยู่ในช่วงอายุใด?", options: ["0–2 years", "3–6 years", "7–12 years", "13–19 years"], ans: 0, exp: "Infancy = 0–2 years. / วัยทารกคือ 0–2 ปี" },
+            { ksa: "Knowledge", q: "Which stage covers ages 13–19? / ช่วงอายุ 13–19 เรียกว่าอะไร?", options: ["Preschool", "School Age", "Adolescence", "Adulthood"], ans: 2, exp: "Adolescence = 13–19. / วัยรุ่น 13–19 ปี" },
+            { ksa: "Knowledge", q: "By age 2, the brain is approximately ___ developed. / เมื่ออายุ 2 ปี สมองพัฒนาประมาณ___", options: ["25%", "50%", "75%", "100%"], ans: 2, exp: "About 75% by age 2." },
+            { ksa: "Knowledge", q: "Which vaccine is given at birth? / วัคซีนใดฉีดตอนแรกเกิด?", options: ["MMR", "BCG", "JE", "Typhoid"], ans: 1, exp: "BCG at birth (TB protection)." },
+            { ksa: "Knowledge", q: "Which stage is called 'Old Age'? / ช่วงใดเรียกว่าวัยสูงอายุ?", options: ["50+", "55+", "60+", "65+"], ans: 2, exp: "Old Age = 60+ years." },
+            { ksa: "Knowledge", q: "Permanent teeth replace primary teeth in which stage? / ฟันแท้ขึ้นแทนฟันน้ำนมในช่วงใด?", options: ["Infancy", "Preschool", "School Age", "Adolescence"], ans: 2, exp: "School Age (7–12)." },
+            { ksa: "Knowledge", q: "MMR vaccine protects against: / วัคซีน MMR ป้องกันโรค", options: ["Measles, Mumps, Rubella", "Malaria, Mumps, Rabies", "Measles, Meningitis, Rubella", "Mumps, Malaria, Rubella"], ans: 0, exp: "Measles, Mumps, Rubella." },
+            { ksa: "Knowledge", q: "Puberty mainly occurs in: / วัยเจริญพันธุ์อยู่ในช่วงใด?", options: ["Infancy", "School Age", "Adolescence", "Adulthood"], ans: 2, exp: "Adolescence." },
+            { ksa: "Knowledge", q: "Which is a basic emotion of infancy? / อารมณ์พื้นฐานของทารกคือ?", options: ["Jealousy", "Calmness", "Nostalgia", "Midlife crisis"], ans: 1, exp: "Calmness, excitement, anger, fear." },
+            { ksa: "Knowledge", q: "Adulthood age range is: / วัยผู้ใหญ่อยู่ในช่วงอายุ?", options: ["18–55", "20–59", "25–60", "30–65"], ans: 1, exp: "20–59 years." },
+            // SKILLS (11-25)
+            { ksa: "Skill", q: "Why do preschoolers have tantrums? / ทำไมเด็กก่อนวัยเรียนชอบโวยวาย?", options: ["Bad parents", "Strong emotional reactions develop", "They are sick", "No reason"], ans: 1, exp: "Strong emotional reactions are typical." },
+            { ksa: "Skill", q: "Storm and stress' best describes: / 'พายุและความเครียด' อธิบายช่วงใด?", options: ["Old age", "Adolescence", "Infancy", "Adulthood"], ans: 1, exp: "Term for adolescent emotional turbulence." },
+            { ksa: "Skill", q: "A 5-year-old has a tantrum. Best response? / เด็ก 5 ขวบโวยวาย ควรทำอย่างไร?", options: ["Yell back", "Stay calm, redirect", "Punish harshly", "Ignore forever"], ans: 1, exp: "Stay calm and redirect is healthy parenting." },
+            { ksa: "Skill", q: "Teen feels peer pressure to smoke. Best action? / วัยรุ่นถูกเพื่อนชวนสูบบุหรี่ ควรทำอย่างไร?", options: ["Try it once", "Say no, talk to trusted adult", "Hide it", "Follow friends"], ans: 1, exp: "Refuse and seek trusted adult." },
+            { ksa: "Skill", q: "Why is sleep important for adolescents? / ทำไมการนอนสำคัญสำหรับวัยรุ่น?", options: ["No reason", "Supports brain & hormonal growth", "Makes you tall instantly", "Avoids school"], ans: 1, exp: "Sleep supports growth and brain." },
+            { ksa: "Skill", q: "Best way to help an elderly relative feel less lonely? / วิธีช่วยผู้สูงอายุไม่ให้เหงา?", options: ["Ignore them", "Visit, listen, share stories", "Send money only", "Move away"], ans: 1, exp: "Family connection reduces loneliness." },
+            { ksa: "Skill", q: "Peer influence is STRONGEST in: / อิทธิพลเพื่อนสูงสุดในช่วงใด?", options: ["Infancy", "Preschool", "Adolescence", "Old Age"], ans: 2, exp: "Adolescence." },
+            { ksa: "Skill", q: "If you feel mood swings, you should: / หากมีอารมณ์แปรปรวน ควร?", options: ["Hide feelings", "Talk to a trusted person", "Skip school", "Argue with everyone"], ans: 1, exp: "Healthy communication helps." },
+            { ksa: "Skill", q: "Which stage shows DECLINE in physical ability? / ช่วงใดร่างกายเริ่มเสื่อม?", options: ["Adolescence", "Adulthood", "Old Age", "Preschool"], ans: 2, exp: "Old Age." },
+            { ksa: "Skill", q: "Best diet for a school-age child? / อาหารที่ดีที่สุดสำหรับวัยเรียน?", options: ["Only candy", "Balanced 5 food groups", "Skip meals", "Only meat"], ans: 1, exp: "Balanced nutrition." },
+            { ksa: "Skill", q: "Why do adolescents seek identity? / ทำไมวัยรุ่นค้นหาตัวตน?", options: ["Boredom", "Brain & social development", "Punishment", "No reason"], ans: 1, exp: "Normal developmental task." },
+            { ksa: "Skill", q: "Midlife crisis usually happens at age: / วิกฤตวัยกลางคนมักเกิดอายุ?", options: ["20–25", "40–50", "60–70", "13–19"], ans: 1, exp: "Around middle adulthood." },
+            { ksa: "Skill", q: "A good activity for preschoolers? / กิจกรรมที่ดีสำหรับเด็กก่อนเรียน?", options: ["Heavy exam", "Drawing & group play", "Long lectures", "Driving lessons"], ans: 1, exp: "Play-based learning." },
+            { ksa: "Skill", q: "Sensory loss is common in: / การสูญเสียประสาทสัมผัสพบในวัยใด?", options: ["Infancy", "Adolescence", "Old Age", "Preschool"], ans: 2, exp: "Old Age." },
+            { ksa: "Skill", q: "If a friend is stressed, you should: / ถ้าเพื่อนเครียด ควรทำอะไร?", options: ["Mock them", "Listen and support", "Spread rumors", "Ignore"], ans: 1, exp: "Empathy and support." },
+            // ATTITUDE (26-40)
+            { ksa: "Attitude", q: "The MOST important reason to respect the elderly: / เหตุผลสำคัญที่สุดในการเคารพผู้สูงอายุ?", options: ["They are rich", "They have wisdom & experience", "They are weak", "They are scary"], ans: 1, exp: "Wisdom from experience." },
+            { ksa: "Attitude", q: "Suppressing emotions in school age may lead to: / การเก็บกดอารมณ์ในวัยเรียนทำให้เกิด?", options: ["Happiness", "Stress & health problems", "Faster growth", "Better grades"], ans: 1, exp: "Risk of stress." },
+            { ksa: "Attitude", q: "Design a slogan for healthy adolescence: / ออกแบบสโลแกนเพื่อวัยรุ่นสุขภาพดี", options: ["Eat junk!'", "Sleep, move, connect, grow!'", "Skip school!'", "Be sad!'"], ans: 1, exp: "Positive holistic message." },
+            { ksa: "Attitude", q: "Best way to support a depressed teen friend? / วิธีช่วยเพื่อนวัยรุ่นที่ซึมเศร้า?", options: ["Tell them to 'cheer up'", "Listen, encourage seeking help", "Ignore", "Mock them"], ans: 1, exp: "Empathy + professional referral." },
+            { ksa: "Attitude", q: "Plan one weekly activity for grandparents: / วางแผนกิจกรรมรายสัปดาห์กับปู่ย่า?", options: ["Never visit", "Cook together & share stories", "Argue", "Stay on phone"], ans: 1, exp: "Connection activity." },
+            { ksa: "Attitude", q: "Healthy adolescent attitude toward body changes: / ทัศนคติที่ดีต่อการเปลี่ยนแปลงร่างกาย?", options: ["Shame", "Acceptance & curiosity", "Hatred", "Denial"], ans: 1, exp: "Normal and healthy." },
+            { ksa: "Attitude", q: "Which aspect of health is MOST linked to others? / ด้านสุขภาพใดเชื่อมโยงด้านอื่นมากที่สุด?", options: ["Only physical", "All are interconnected", "Only mental", "Only social"], ans: 1, exp: "Holistic — all connected." },
+            { ksa: "Attitude", q: "A teen who says 'I don't fit in' needs: / วัยรุ่นรู้สึกไม่เข้าพวก ต้องการอะไร?", options: ["Punishment", "Support & self-acceptance", "Isolation", "Criticism"], ans: 1, exp: "Acceptance and support." },
+            { ksa: "Attitude", q: "Create a healthy schedule item for old age: / กิจกรรมสุขภาพดีสำหรับวัยสูงอายุ?", options: ["Skip exercise", "Light walks + social time", "Lay in bed all day", "Heavy lifting"], ans: 1, exp: "Gentle activity + social." },
+            { ksa: "Attitude", q: "Why include vaccinations in development? / ทำไมต้องใส่วัคซีนในพัฒนาการ?", options: ["Tradition", "Prevents diseases that disrupt growth", "No reason", "Fashion"], ans: 1, exp: "Protects healthy development." },
+            { ksa: "Attitude", q: "Development is lifelong' means: / 'พัฒนาการตลอดชีวิต' หมายความว่า?", options: ["Only kids develop", "Everyone changes at every age", "Adults are static", "Old people stop"], ans: 1, exp: "Lifelong process." },
+            { ksa: "Attitude", q: "School + Family supportive role = / โรงเรียน + ครอบครัวสนับสนุน =", options: ["Stress", "Healthy thriving development", "Failure", "Sickness"], ans: 1, exp: "Supportive environment helps thriving." },
+            { ksa: "Attitude", q: "Best response to a friend mocking puberty changes? / เพื่อนล้อเรื่องวัยเจริญพันธุ์ ควรทำอะไร?", options: ["Laugh along", "Speak up kindly, normalize it", "Cry alone", "Fight"], ans: 1, exp: "Stand against teasing." },
+            { ksa: "Attitude", q: "Best motto for Grade 9: / คติประจำใจวัย ม.3?", options: ["Be like everyone'", "I grow at my own pace'", "No change'", "Stay still'"], ans: 1, exp: "Embraces individual development." },
+            { ksa: "Attitude", q: "Most important lesson from Unit 1.2: / บทเรียนสำคัญที่สุดจาก 1.2?", options: ["Memorize ages", "Understand & respect every life stage", "Only adolescence matters", "Skip old age"], ans: 1, exp: "Holistic appreciation." }
+        ];
+
+        let studentName = "";
+        let studentClass = "";
+        let userAnswers = new Array(quizData.length).fill(null);
+        let answeredCount = 0;
+        let timerInterval;
+        let timeLeft = 25 * 60; // 25 minutes
+
+        function initWorksheet() {
+            const kContainer = document.getElementById('knowledge-questions');
+            const sContainer = document.getElementById('skills-questions');
+            const aContainer = document.getElementById('attitude-questions');
+            
+            const letters = ['A', 'B', 'C', 'D'];
+
+            quizData.forEach((item, index) => {
+                let targetContainer;
+                if(item.ksa === "Knowledge") targetContainer = kContainer;
+                else if(item.ksa === "Skill") targetContainer = sContainer;
+                else targetContainer = aContainer;
+
+                // Split question into EN and TH parts for styling
+                const parts = item.q.split(" / ");
+                const qEn = parts[0];
+                const qTh = parts[1] || "";
+
+                const qDiv = document.createElement('div');
+                qDiv.className = "mb-8 p-6 rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition-shadow";
+                
+                let optionsHtml = '';
+                item.options.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <label class="option-label flex items-start space-x-4 p-3 rounded-lg border border-transparent">
+                            <input type="radio" name="q${index}" value="${optIndex}" class="custom-radio mt-1 flex-shrink-0" onchange="registerAnswer(${index}, ${optIndex})">
+                            <div class="flex-grow">
+                                <span class="font-bold text-gray-500 mr-2">${letters[optIndex]}.</span>
+                                <span class="text-lg">${opt}</span>
+                            </div>
+                        </label>
+                    `;
+                });
+
+                qDiv.innerHTML = `
+                    <div class="flex mb-4">
+                        <div class="w-10 h-10 rounded-full bg-academic-blue text-white flex items-center justify-center font-bold text-xl flex-shrink-0 mt-1">
+                            ${index + 1}
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-xl font-bold text-gray-800 leading-snug">${qEn}</p>
+                            <p class="text-md thai-text mt-1">${qTh}</p>
+                        </div>
+                    </div>
+                    <div class="ml-14 space-y-1">
+                        ${optionsHtml}
+                    </div>
+                `;
+                targetContainer.appendChild(qDiv);
+            });
+        }
+
+        function startWorksheet() {
+            studentName = document.getElementById('input-name').value.trim();
+            studentClass = document.getElementById('input-class').value.trim();
+
+            if(!studentName || !studentClass) {
+                document.getElementById('error-msg').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('display-name').textContent = studentName;
+            document.getElementById('display-class').textContent = studentClass;
+
+            document.getElementById('landing-screen').classList.add('hidden');
+            const worksheet = document.getElementById('worksheet-screen');
+            worksheet.classList.remove('hidden');
+            worksheet.classList.add('fade-in');
+            
+            window.scrollTo(0, 0);
+            
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    executeSubmission();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('time-remaining').textContent = `${m}:${s}`;
+            
+            const timerBox = document.getElementById('timer-box');
+            if(timeLeft < 300) { // Under 5 mins
+                timerBox.classList.remove('bg-blue-50', 'text-academic-blue', 'border-academic-blue');
+                timerBox.classList.add('bg-red-600', 'text-white', 'border-red-700', 'animate-pulse');
+            }
+        }
+
+        function registerAnswer(qIndex, optIndex) {
+            if (userAnswers[qIndex] === null) {
+                answeredCount++;
+                document.getElementById('answered-count').textContent = answeredCount;
+            }
+            userAnswers[qIndex] = optIndex;
+        }
+
+        function confirmSubmission() {
+            const missing = userAnswers.filter(a => a === null).length;
+            const desc = document.getElementById('modal-desc');
+            if(missing > 0) {
+                desc.innerHTML = `You still have <strong class="text-red-600">${missing} unanswered questions</strong>.<br>Are you sure you want to submit?`;
+            } else {
+                desc.textContent = "Are you sure you want to submit your worksheet? You cannot change answers after submission.";
+            }
+            document.getElementById('custom-modal').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            document.getElementById('custom-modal').classList.remove('flex');
+        }
+
+        function executeSubmission() {
+            clearInterval(timerInterval);
+            closeModal();
+            
+            document.getElementById('worksheet-screen').classList.add('hidden');
+            const resultScreen = document.getElementById('results-screen');
+            resultScreen.classList.remove('hidden');
+            
+            window.scrollTo(0, 0);
+
+            // Calculate Scores
+            let totalCorrect = 0;
+            let scores = { Knowledge: { c: 0, t: 10 }, Skill: { c: 0, t: 15 }, Attitude: { c: 0, t: 15 } };
+            
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.ans) {
+                    totalCorrect++;
+                    scores[q.ksa].c++;
+                }
+            });
+
+            const percentage = ((totalCorrect / 40) * 100).toFixed(0);
+
+            document.getElementById('result-student-info').textContent = `${studentName} — ${studentClass}`;
+            document.getElementById('final-score').textContent = totalCorrect;
+            document.getElementById('score-percentage-text').textContent = `${percentage}% Accuracy`;
+            
+            document.getElementById('k-score').textContent = `${scores.Knowledge.c}/${scores.Knowledge.t}`;
+            document.getElementById('s-score').textContent = `${scores.Skill.c}/${scores.Skill.t}`;
+            document.getElementById('a-score').textContent = `${scores.Attitude.c}/${scores.Attitude.t}`;
+        }
+
+        function downloadReport() {
+            let totalCorrect = 0;
+            let breakdown = { Knowledge: { c: 0, t: 10 }, Skill: { c: 0, t: 15 }, Attitude: { c: 0, t: 15 } };
+            let incorrectItems = [];
+
+            quizData.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.ans;
+                if (isCorrect) {
+                    totalCorrect++;
+                    breakdown[q.ksa].c++;
+                } else {
+                    incorrectItems.push({
+                        num: idx + 1,
+                        qEn: q.q.split(" / ")[0],
+                        qTh: q.q.split(" / ")[1] || "",
+                        userAns: userAnswers[idx] !== null ? q.options[userAnswers[idx]] : "No Answer [ไม่ได้ตอบ]",
+                        correctAns: q.options[q.ans],
+                        exp: q.exp,
+                        ksa: q.ksa
+                    });
+                }
+            });
+
+            const percent = ((totalCorrect / 40) * 100).toFixed(1);
+            let evaluation = "";
+            if(percent >= 80) evaluation = "Excellent mastery of concepts. Ready for advanced topics.";
+            else if(percent >= 60) evaluation = "Good foundational knowledge. Minor review needed in specific K-S-A areas.";
+            else evaluation = "Requires significant review of core lesson materials.";
+
+            let tableRows = incorrectItems.map(item => `
+                <tr>
+                    <td style="border:1px solid #94a3b8; padding:10px; text-align:center; vertical-align:top;"><strong>${item.num}</strong><br><span style="font-size:9pt; color:#64748b;">(${item.ksa})</span></td>
+                    <td style="border:1px solid #94a3b8; padding:10px; vertical-align:top;">
+                        ${item.qEn}<br>
+                        <span style="font-size:10pt; color:#475569;">${item.qTh}</span>
+                    </td>
+                    <td style="border:1px solid #94a3b8; padding:10px; color:#b91c1c; vertical-align:top;">${item.userAns}</td>
+                    <td style="border:1px solid #94a3b8; padding:10px; color:#15803d; vertical-align:top; background-color:#f0fdf4;"><strong>${item.correctAns}</strong><br><br><span style="font-size:10pt; color:#000;"><em>Note:</em> ${item.exp}</span></td>
+                </tr>
+            `).join('');
+
+            const reviewSection = incorrectItems.length === 0 
+                ? "<p style='color:green; font-weight:bold;'>Perfect score! No incorrect items to analyze.</p>" 
+                : `<table style="width:100%; border-collapse: collapse; font-family:'Times New Roman', serif; font-size:11pt;">
+                    <tr style="background-color:#1e3a8a; color:white;">
+                        <th style="border:1px solid #94a3b8; padding:10px; width:10%;">Q# (Area)</th>
+                        <th style="border:1px solid #94a3b8; padding:10px; width:40%;">Question / คำถาม</th>
+                        <th style="border:1px solid #94a3b8; padding:10px; width:20%;">Student Answer</th>
+                        <th style="border:1px solid #94a3b8; padding:10px; width:30%;">Correct Answer & Analysis</th>
+                    </tr>
+                    ${tableRows}
+                   </table>`;
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Student Item-Wise Analysis Report</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; color: #000; line-height:1.5; }
+                        h1 { color: #1e3a8a; text-align: center; font-size: 20pt; text-transform: uppercase; margin-bottom: 5px; }
+                        h2 { color: #1e3a8a; font-size: 14pt; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 24px;}
+                        .header-sub { text-align: center; font-size: 12pt; color: #333; margin-top:0; margin-bottom: 20px;}
+                        .student-box { border: 2px solid #1e3a8a; padding: 15px; margin-bottom: 20px; background-color: #f8fafc; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Summative Grading Report</h1>
+                    <p class="header-sub">Unit 1 Lesson 2: Ages and Development (Grade 9 Health Education)</p>
+                    
+                    <div class="student-box">
+                        <table style="width:100%; border:none;">
+                            <tr>
+                                <td><strong>Student Name:</strong> ${studentName}</td>
+                                <td><strong>Class/Room:</strong> ${studentClass}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Date of Assessment:</strong> ${new Date().toLocaleDateString()}</td>
+                                <td><strong>Final Score:</strong> <span style="color:#1e3a8a; font-size:14pt; font-weight:bold;">${totalCorrect} / 40 (${percent}%)</span></td>
+                            </tr>
+                        </table>
+                        <p style="margin-top:15px;"><strong>Teacher's Evaluation:</strong> ${evaluation}</p>
+                    </div>
+
+                    <h2>1. K-S-A Dimensional Mastery</h2>
+                    <ul style="font-size: 12pt;">
+                        <li><strong>Knowledge (Information Recall):</strong> ${breakdown.Knowledge.c} / ${breakdown.Knowledge.t} — Mastery: ${((breakdown.Knowledge.c/10)*100).toFixed(0)}%</li>
+                        <li><strong>Skill (Application & Analysis):</strong> ${breakdown.Skill.c} / ${breakdown.Skill.t} — Mastery: ${((breakdown.Skill.c/15)*100).toFixed(0)}%</li>
+                        <li><strong>Attitude (Evaluation & Social Awareness):</strong> ${breakdown.Attitude.c} / ${breakdown.Attitude.t} — Mastery: ${((breakdown.Attitude.c/15)*100).toFixed(0)}%</li>
+                    </ul>
+
+                    <h2>2. Item-Wise Diagnostic Analysis</h2>
+                    <p>The following table identifies the specific concepts the student needs to review, mapped to the K-S-A framework.</p>
+                    ${reviewSection}
+
+                    <br><br>
+                    <hr style="border: 0; border-top: 1px solid #ccc;">
+                    <p style="text-align:center; font-size: 9pt; color: #666; margin-top: 10px;">
+                        <em>Generated securely by Grade 9 Digital Health Education Systems.<br>End of Official Report.</em>
+                    </p>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Worksheet_Report_${studentName.replace(/\s+/g, '_')}_${studentClass}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Initialize Worksheet HTML rendering on load
+        window.onload = initWorksheet;
+    </script>
+</body>
+</html>
